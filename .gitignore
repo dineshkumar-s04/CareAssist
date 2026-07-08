@@ -1,0 +1,44 @@
+# ==========================
+# Backend
+# ==========================
+CareAssist-Backend/target/
+
+# ==========================
+# Frontend
+# ==========================
+CareAssist-Frontend/node_modules/
+CareAssist-Frontend/dist/
+
+# ==========================
+# IDE Files
+# ==========================
+.vscode/
+.idea/
+.settings/
+.project
+.classpath
+
+# ==========================
+# Logs
+# ==========================
+logs/
+*.log
+
+# ==========================
+# Environment Files
+# ==========================
+.env
+.env.*
+
+# ==========================
+# OS Files
+# ==========================
+.DS_Store
+Thumbs.db
+
+# ==========================
+# Temporary Files
+# ==========================
+*.tmp
+*.bak
+*.swp
