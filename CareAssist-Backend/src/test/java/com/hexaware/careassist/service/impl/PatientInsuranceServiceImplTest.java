@@ -1,23 +1,27 @@
 package com.hexaware.careassist.service.impl;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.hexaware.careassist.dto.PatientInsuranceDTO;
+import com.hexaware.careassist.entity.InsuranceCompany;
 import com.hexaware.careassist.entity.InsurancePlan;
 import com.hexaware.careassist.entity.Patient;
 import com.hexaware.careassist.entity.PatientInsurance;
@@ -56,6 +60,15 @@ class PatientInsuranceServiceImplTest {
 
         plan = new InsurancePlan();
         plan.setPlanId(1);
+        
+        InsuranceCompany company = new InsuranceCompany();
+        company.setCompanyId(1);
+        company.setCompanyName("Star Health");
+
+        plan = new InsurancePlan();
+        plan.setPlanId(1);
+        
+        plan.setCompany(company);
 
         enrollment = new PatientInsurance();
         enrollment.setEnrollmentId(1);

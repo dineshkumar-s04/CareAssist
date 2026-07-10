@@ -1,30 +1,31 @@
 package com.hexaware.careassist.service.impl;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import static org.mockito.ArgumentMatchers.any;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import com.hexaware.careassist.dto.UserDTO;
+import com.hexaware.careassist.entity.Patient;
 import com.hexaware.careassist.entity.User;
 import com.hexaware.careassist.exception.UserNotFoundException;
+import com.hexaware.careassist.repository.PatientRepository;
 import com.hexaware.careassist.repository.UserRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -35,6 +36,9 @@ class UserServiceImplTest {
 
     @Mock
     private PasswordEncoder passwordEncoder;
+    
+    @Mock
+    private PatientRepository patientRepository;
 
     @InjectMocks
     private UserServiceImpl userService;
@@ -75,6 +79,9 @@ class UserServiceImplTest {
 
         when(userRepository.save(any(User.class)))
                 .thenReturn(user);
+        
+        when(patientRepository.save(any(Patient.class)))
+        .thenReturn(new Patient());
 
         // Act
         UserDTO savedUser = userService.registerUser(userDTO);
